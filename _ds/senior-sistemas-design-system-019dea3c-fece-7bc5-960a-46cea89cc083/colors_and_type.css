@@ -1,0 +1,260 @@
+/* =========================================================
+   Senior Sistemas — Design Tokens
+   Colors & Typography
+   ========================================================= */
+
+/* ----- Aptos substitute -----
+   Aptos is the official Senior brand font (Microsoft 365 default).
+   It is not freely distributable on the web, so we substitute with
+   Inter (the closest open-source humanist sans). Replace with
+   real Aptos .ttf/.woff2 files in /fonts when available.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* ============== BRAND COLORS ============== */
+
+  /* Primary */
+  --senior-navy:        #33466C;  /* Navy Dark — text, dark fills */
+  --senior-teal:        #00958B;  /* Teal Primary — dominant brand color */
+  --senior-teal-light:  #00AF9B;  /* Teal Light */
+  --senior-white:       #FFFFFF;
+
+  /* Accents */
+  --senior-orange:      #FF8200;  /* Chevrons, CTAs, alerts */
+  --senior-purple:      #844EC3;
+  --senior-pink:        #FF0069;
+  --senior-yellow:      #FFC511;
+  --senior-mint:        #12F7D1;
+
+  /* Tonal scale (Teal) */
+  --teal-50:   #E6F4F3;
+  --teal-100:  #C2E6E2;
+  --teal-200:  #8FD3CC;
+  --teal-300:  #4DBDB1;
+  --teal-400:  #00AF9B;
+  --teal-500:  #00958B;
+  --teal-600:  #007E76;
+  --teal-700:  #006760;
+  --teal-800:  #00504B;
+
+  /* Tonal scale (Navy) */
+  --navy-50:   #EEF1F6;
+  --navy-100:  #D1D8E4;
+  --navy-200:  #A4B0C5;
+  --navy-300:  #7888A5;
+  --navy-400:  #556788;
+  --navy-500:  #33466C;
+  --navy-600:  #2A3A5A;
+  --navy-700:  #1F2C45;
+  --navy-800:  #141D2E;
+
+  /* Neutrals */
+  --neutral-0:    #FFFFFF;
+  --neutral-50:   #F7F8FA;
+  --neutral-100:  #EEF0F4;
+  --neutral-200:  #DDE1E8;
+  --neutral-300:  #C2C8D2;
+  --neutral-400:  #969EAD;
+  --neutral-500:  #6E7687;
+  --neutral-600:  #4D5566;
+  --neutral-700:  #333A48;
+  --neutral-800:  #1F242E;
+  --neutral-900:  #11141B;
+
+  /* Semantic foreground/background */
+  --fg-1: var(--senior-navy);     /* Primary text */
+  --fg-2: var(--neutral-600);     /* Secondary text */
+  --fg-3: var(--neutral-500);     /* Tertiary / labels */
+  --fg-on-dark: var(--senior-white);
+  --fg-brand: var(--senior-teal);
+
+  --bg-1: var(--senior-white);    /* Page */
+  --bg-2: var(--neutral-50);      /* Section / muted */
+  --bg-3: var(--neutral-100);     /* Card / inset */
+  --bg-dark: var(--senior-navy);
+
+  --border-1: var(--neutral-200);
+  --border-2: var(--neutral-300);
+  --border-brand: var(--teal-200);
+
+  /* Status (derived from accent palette) */
+  --success: var(--senior-teal);
+  --warning: var(--senior-yellow);
+  --danger:  var(--senior-pink);
+  --info:    var(--senior-purple);
+
+  /* Brand gradient — used on covers, section breaks, footers */
+  --gradient-brand: linear-gradient(135deg, #33466C 0%, #00958B 100%); /* @kind color */
+  --gradient-brand-soft: linear-gradient(135deg, rgba(51,70,108,0.92) 0%, rgba(0,149,139,0.92) 100%); /* @kind color */
+  --gradient-image-overlay: linear-gradient(135deg, rgba(51,70,108,0.78) 0%, rgba(0,149,139,0.62) 100%); /* @kind color */
+
+  /* Chart sequence */
+  --chart-1: var(--senior-teal);
+  --chart-2: var(--senior-orange);
+  --chart-3: var(--senior-purple);
+  --chart-4: var(--senior-pink);
+  --chart-5: var(--senior-yellow);
+  --chart-6: var(--senior-navy);
+
+  /* ============== TYPOGRAPHY ============== */
+  --font-sans: "Aptos", "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Aptos", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale — based on Senior 2025 template (pt → px @ 96dpi) */
+  --fs-micro:    10px;   /* metadata */
+  --fs-caption:  12px;   /* footer notes */
+  --fs-label:    13px;   /* chart labels */
+  --fs-body-sm:  14px;   /* secondary body */
+  --fs-body:     16px;   /* body */
+  --fs-section:  24px;   /* internal section heading */
+  --fs-eyebrow:  28px;   /* subtitle */
+  --fs-h2:       36px;   /* slide title */
+  --fs-h1:       54px;   /* cover title */
+  --fs-display:  96px;   /* big number */
+  --fs-display-xl: 140px;
+
+  /* Weights */
+  --fw-regular: 400;  /* @kind font */
+  --fw-medium:  500;  /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold:    700;  /* @kind font */
+
+  /* Line height */
+  --lh-tight:   1.1;  /* @kind font */
+  --lh-snug:    1.25; /* @kind font */
+  --lh-normal:  1.45; /* @kind font */
+  --lh-relaxed: 1.6;  /* @kind font */
+
+  /* Tracking */
+  --ls-tight:   -0.02em; /* @kind font */
+  --ls-normal:  0;       /* @kind font */
+  --ls-wide:    0.04em;  /* @kind font */
+  --ls-eyebrow: 0.08em;  /* @kind font */
+
+  /* ============== SPACING / RADII / SHADOWS ============== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 29, 46, 0.06);
+  --shadow-md: 0 4px 12px rgba(20, 29, 46, 0.08);
+  --shadow-lg: 0 12px 32px rgba(20, 29, 46, 0.12);
+  --shadow-brand: 0 8px 24px rgba(0, 149, 139, 0.22);
+
+  /* Slide layout (16:9 @ 1280×720 reference) */
+  --slide-w: 1280px;
+  --slide-h: 720px;
+  --slide-pad-x: 64px;
+  --slide-pad-y: 56px;
+}
+
+/* ============== SEMANTIC TYPE ROLES ============== */
+
+.h-display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-1);
+}
+
+.h1, h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--fg-1);
+}
+
+.h2, h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-regular);
+  color: var(--senior-teal);
+  letter-spacing: var(--ls-normal);
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-eyebrow);
+  color: var(--senior-teal);
+}
+
+.h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+.body, p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+}
+
+.body-sm {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+.caption {
+  font-size: var(--fs-caption);
+  color: var(--fg-3);
+}
+
+.micro {
+  font-size: var(--fs-micro);
+  color: var(--fg-3);
+  letter-spacing: var(--ls-wide);
+}
+
+/* ============== CHEVRON PRIMITIVE ============== */
+/* Used as title prefix and side-of-slide nav. */
+.chevron-prefix::before {
+  content: "‹";
+  color: var(--senior-orange);
+  font-weight: var(--fw-bold);
+  margin-right: 0.4em;
+  display: inline-block;
+}
+
+/* ============== UTILITIES ============== */
+.bg-gradient-brand { background: var(--gradient-brand); color: var(--fg-on-dark); }
+.bg-navy { background: var(--senior-navy); color: var(--fg-on-dark); }
+.bg-teal { background: var(--senior-teal); color: var(--fg-on-dark); }
+.text-teal { color: var(--senior-teal); }
+.text-orange { color: var(--senior-orange); }
+.divider-teal { height: 2px; background: var(--senior-teal); border: 0; }

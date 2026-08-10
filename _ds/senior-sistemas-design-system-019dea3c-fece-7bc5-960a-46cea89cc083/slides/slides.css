@@ -1,0 +1,55 @@
+/* Shared slide styles — 1280x720 16:9 */
+@import url("../colors_and_type.css");
+
+html,body{margin:0;padding:0;background:#000;font-family:var(--font-sans);overflow:hidden}
+.slide{
+  width:1280px;height:720px;position:relative;overflow:hidden;
+  background:#fff;color:var(--fg-1);
+  /* Auto-scale to viewport */
+  transform-origin:top left;
+}
+.slide.dark{background:var(--gradient-brand);color:#fff}
+.slide.navy{background:var(--senior-navy);color:#fff}
+
+.pad{padding:56px 64px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;position:relative}
+
+/* Logo positions */
+.logo-tl{position:absolute;top:36px;left:64px;height:30px}
+.logo-tr{position:absolute;top:36px;right:64px;height:30px}
+
+/* Title prefix */
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--senior-teal);margin-bottom:16px}
+.dark .eyebrow{color:var(--senior-mint)}
+.chev{color:var(--senior-orange);font-weight:700;margin-right:.18em}
+
+.title{font-size:54px;font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--fg-1);margin:0}
+.dark .title,.navy .title{color:#fff}
+.subtitle{font-size:20px;color:var(--fg-2);margin-top:18px;line-height:1.45;font-weight:400;max-width:760px}
+.dark .subtitle{color:rgba(255,255,255,.85)}
+
+.h2{font-size:36px;font-weight:700;line-height:1.1;margin:0;color:var(--fg-1)}
+.dark .h2{color:#fff}
+
+.divider{width:64px;height:3px;background:var(--senior-teal);margin:14px 0 22px}
+.dark .divider{background:var(--senior-mint)}
+
+/* Decorative chevron texture */
+.tex-chev{position:absolute;top:32px;right:80px;font-size:42px;color:rgba(255,255,255,.13);letter-spacing:-.08em;line-height:.85;pointer-events:none}
+.tex-chev.dark-on-light{color:rgba(0,149,139,.12)}
+
+/* Slide footer */
+.foot{position:absolute;left:64px;right:64px;bottom:24px;display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3)}
+.dark .foot{color:rgba(255,255,255,.55)}
+
+/* Side nav arrows */
+.nav-l,.nav-r{position:absolute;top:50%;transform:translateY(-50%);font-size:64px;font-weight:300;line-height:1;color:var(--senior-teal-light);opacity:.7}
+.nav-l{left:18px}.nav-r{right:18px}
+.dark .nav-l,.dark .nav-r{color:rgba(255,255,255,.45)}
+
+/* Page number */
+.pgn{position:absolute;bottom:24px;right:64px;font-size:12px;color:var(--fg-3);font-family:var(--font-mono)}
+.dark .pgn{color:rgba(255,255,255,.6)}
+
+/* Layout helpers */
+.col-2{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1;align-items:center}
+.col-3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}

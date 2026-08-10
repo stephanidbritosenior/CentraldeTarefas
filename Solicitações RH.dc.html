@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/senior-sistemas-design-system-019dea3c-fece-7bc5-960a-46cea89cc083/colors_and_type.css">
+  <script src="_ds/senior-sistemas-design-system-019dea3c-fece-7bc5-960a-46cea89cc083/_ds_bundle.js"></script>
+  <style>
+    body { margin:0; font-family:"Aptos","Inter",system-ui,sans-serif; background:#f0f0f0; }
+    a { color:#428bca; text-decoration:none; }
+    a:hover { color:#3071a9; text-decoration:underline; }
+    input, select, textarea, button { font-family:inherit; }
+    ::placeholder { color:#888b99; }
+  </style>
+</helmet>
+
+<div style="display:flex;height:100vh;overflow:hidden;background:#f0f0f0;color:#212533;font-size:14px">
+
+  <dc-import name="Navbar" initials="JM" badge="2" hint-size="64px,100%" style="width:64px;flex-shrink:0;height:100%"></dc-import>
+
+
+  <div style="flex:1;display:flex;flex-direction:column;height:100%;overflow:hidden">
+    <header style="height:64px;flex-shrink:0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2;display:flex;align-items:center;gap:16px;padding:0 24px">
+      <h1 style="flex:1;margin:0;font-size:24px;font-weight:400;color:#888b99">{{ appTitle }}</h1>
+      <div style="display:flex;background:#eeebf2;border-radius:999px;padding:3px">
+        <button onClick="{{ setRH }}" style="height:30px;padding:0 16px;border:0;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;background:{{ rhTabBg }};color:{{ rhTabFg }}">RH</button>
+        <button onClick="{{ setColab }}" style="height:30px;padding:0 16px;border:0;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;background:{{ colabTabBg }};color:{{ colabTabFg }}">Colaborador</button>
+      </div>
+      <button style="height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;border:1px solid #dedce5;border-radius:999px;background:#fff;font-size:13px;color:#55596b;cursor:pointer" style-hover="border-color:#428bca;color:#428bca">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        Buscar pessoas
+      </button>
+      <button style="height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;border:1px solid #dedce5;border-radius:999px;background:#fff;font-size:13px;color:#55596b;cursor:pointer" style-hover="border-color:#428bca;color:#428bca">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m7 15 4-5 3 3 4-6"></path></svg>
+        Analytics
+      </button>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px">
+
+      <sc-if value="{{ isLista }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div>
+            <h2 style="margin:0 0 8px;font-size:24px;font-weight:400;color:#212533">Solicitações dos colaboradores</h2>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#212533"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#428bca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+              <span>Página</span><span style="color:#888b99">›</span><span style="color:#212533">Solicitações</span>
+            </div>
+          </div>
+
+          <section style="background:#fff;border:1px solid #dedce5;padding:20px 24px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="font-size:16px;font-weight:700;color:#212533">Filtros</div>
+              <div style="font-size:12px;color:#6e7280">{{ resultCount }} resultados</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px">
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:12px;font-weight:600;color:#6e7280">Categoria</span>
+                <select value="{{ fCategory }}" onChange="{{ onCategory }}" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff;cursor:pointer">
+                  <option>Todas as categorias</option>
+                  <option>Benefícios</option>
+                  <option>Documentos e acessos</option>
+                  <option>Folha de pagamento</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:12px;font-weight:600;color:#6e7280">Buscar por título ou código</span>
+                <input value="{{ fSearch }}" onChange="{{ onSearch }}" placeholder="Ex: 12345 ou incluir dependente" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff">
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:12px;font-weight:600;color:#6e7280">Situação</span>
+                <select value="{{ fStatus }}" onChange="{{ onStatus }}" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff;cursor:pointer">
+                  <option>Todas</option>
+                  <option>Aguardando avaliação</option>
+                  <option>Aguardando resposta do colaborador</option>
+                  <option>Concluída</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:12px;font-weight:600;color:#6e7280">Empresa</span>
+                <input placeholder="Waapi Tecnologia LTDA" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff">
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:12px;font-weight:600;color:#6e7280">Filial</span>
+                <input placeholder="Matriz - São Paulo" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff">
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:12px;font-weight:600;color:#6e7280">Prioridade</span>
+                <select style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff;cursor:pointer">
+                  <option>Todas</option><option>Baixa</option><option>Média</option><option>Urgente</option>
+                </select>
+              </label>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+              <button onClick="{{ clearFilters }}" style="height:40px;padding:0 18px;border:1px solid #dedce5;border-radius:3px;background:#fff;font-size:14px;color:#212533;cursor:pointer" style-hover="border-color:#428bca;color:#428bca">Limpar filtros</button>
+              <button style="height:40px;padding:0 22px;border:0;border-radius:3px;background:#428bca;color:#fff;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#3071a9">Filtrar</button>
+            </div>
+          </section>
+
+          <section style="background:#fff;border:1px solid #dedce5;padding:20px 24px 8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <div style="font-size:16px;font-weight:700;color:#212533">Solicitações</div>
+              <button onClick="{{ goCategorias }}" style="height:40px;padding:0 16px;display:flex;align-items:center;gap:8px;border:1px solid #428bca;border-radius:3px;background:#fff;color:#428bca;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#e8f1f7">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.61.65 1.06 1.28 1.09H21a2 2 0 1 1 0 4h-.09c-.63.03-1.14.48-1.51 1z"></path></svg>
+                Gerenciar formulários
+              </button>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:14px">
+              <thead>
+                <tr>
+                  <th style="text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6e7280;font-weight:700;padding:10px 8px;border-bottom:2px solid #dedce5">Código / Título</th>
+                  <th style="text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6e7280;font-weight:700;padding:10px 8px;border-bottom:2px solid #dedce5">Solicitante</th>
+                  <th style="text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6e7280;font-weight:700;padding:10px 8px;border-bottom:2px solid #dedce5">Categoria</th>
+                  <th style="text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6e7280;font-weight:700;padding:10px 8px;border-bottom:2px solid #dedce5">Abertura</th>
+                  <th style="text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6e7280;font-weight:700;padding:10px 8px;border-bottom:2px solid #dedce5">Situação</th>
+                  <th style="text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6e7280;font-weight:700;padding:10px 8px;border-bottom:2px solid #dedce5">Prioridade</th>
+                  <th style="border-bottom:2px solid #dedce5"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+                  <tr onClick="{{ r.open }}" style="cursor:pointer" style-hover="background:#f0f0f0">
+                    <td style="padding:{{ rowPad }} 8px;border-bottom:1px solid #eeebf2">
+                      <span style="font-weight:700;color:#212533">{{ r.id }}</span>
+                      <span style="color:#55596b"> — {{ r.title }}</span>
+                    </td>
+                    <td style="padding:{{ rowPad }} 8px;border-bottom:1px solid #eeebf2;color:#55596b">{{ r.requester }}</td>
+                    <td style="padding:{{ rowPad }} 8px;border-bottom:1px solid #eeebf2;color:#55596b">{{ r.category }}</td>
+                    <td style="padding:{{ rowPad }} 8px;border-bottom:1px solid #eeebf2;color:#6e7280;white-space:nowrap">{{ r.date }}</td>
+                    <td style="padding:{{ rowPad }} 8px;border-bottom:1px solid #eeebf2">
+                      <span style="display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;white-space:nowrap;background:{{ r.statusBg }};color:{{ r.statusFg }};border:1px solid {{ r.statusBd }}">{{ r.status }}</span>
+                    </td>
+                    <td style="padding:{{ rowPad }} 8px;border-bottom:1px solid #eeebf2">
+                      <span style="display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;background:#d5e8ec;color:#215d84;border:1px solid #428bca">{{ r.priority }}</span>
+                    </td>
+                    <td style="padding:{{ rowPad }} 8px;border-bottom:1px solid #eeebf2;text-align:right;color:#428bca;font-weight:600;white-space:nowrap">Ver ›</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            <div style="padding:14px 8px;font-size:12px;color:#6e7280">{{ resultCount }} de {{ totalCount }} solicitações</div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDetalhe }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div>
+            <div onClick="{{ goBack }}" style="display:inline-flex;align-items:center;gap:6px;color:#428bca;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">‹ Voltar para Solicitações</div>
+            <h2 style="margin:0 0 8px;font-size:24px;font-weight:400;color:#212533">Solicitação {{ reqId }}</h2>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#212533"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#428bca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+              <span>Página</span><span style="color:#888b99">›</span><span>Solicitações</span><span style="color:#888b99">›</span><span style="color:#212533">{{ reqId }}</span>
+            </div>
+          </div>
+
+          <section style="background:#fff;border:1px solid #dedce5;padding:20px 24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+            <div style="width:72px;height:72px;border-radius:999px;background:#0e866a;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ reqInitials }}</div>
+            <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:5px">
+              <div style="font-size:14px;font-weight:700;color:#212533">{{ reqRequesterFull }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:14px;min-width:0"><span style="color:#6e7280">Solicitação:</span><span style="color:#212533;min-width:0">{{ reqId }} - {{ reqTitle }}</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:14px;min-width:0"><span style="color:#6e7280">Abertura:</span><span style="color:#6e7280">{{ reqDate }}</span></div>
+            </div>
+            <div style="flex:0 1 250px;min-width:0;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:6px;align-items:center;font-size:14px"><span style="color:#6e7280">Categoria:</span><span style="color:#212533">{{ reqCategory }}</span></div>
+              <div style="display:flex;gap:6px;align-items:center;font-size:14px"><span style="color:#6e7280">Situação:</span><span style="display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;background:{{ reqStatusBg }};color:{{ reqStatusFg }};border:1px solid {{ reqStatusBd }}">{{ reqStatus }}</span></div>
+              <div style="display:flex;gap:6px;align-items:center;font-size:14px"><span style="color:#6e7280">Prioridade:</span><span style="display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;background:#d5e8ec;color:#215d84;border:1px solid #428bca">{{ reqPriority }}</span></div>
+            </div>
+            <sc-if value="{{ showAssume }}">
+              <button onClick="{{ assume }}" style="height:46px;flex:0 1 230px;min-width:180px;padding:0 16px;border-radius:3px;border:0;font-size:14px;cursor:pointer;background:{{ assumeBg }};color:{{ assumeFg }}">{{ assumeLabel }}</button>
+            </sc-if>
+          </section>
+
+          <section style="background:#fff;border:1px solid #dedce5;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+            <sc-for list="{{ thread }}" as="m" hint-placeholder-count="1">
+              <div style="display:flex;gap:16px">
+                <div style="width:120px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center">
+                  <div style="width:30px;height:30px;border-radius:999px;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;background:{{ m.avatarBg }}">{{ m.initials }}</div>
+                  <div style="font-size:12px;font-weight:700;color:#212533;line-height:1.3">{{ m.who }}</div>
+                  <div style="font-size:11px;color:#6e7280">{{ m.date }}</div>
+                </div>
+                <div style="flex:1;border-radius:3px;padding:10px 12px;font-size:14px;line-height:1.45;color:#212533;background:{{ m.bubbleBg }};border:1px solid {{ m.bubbleBorder }}">
+                  <div>{{ m.text }}</div>
+                  <sc-if value="{{ m.hasFiles }}">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                      <sc-for list="{{ m.files }}" as="f" hint-placeholder-count="1">
+                        <span style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #dedce5;padding:5px 10px;font-size:12px;color:#55596b">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#428bca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a5 5 0 0 1-7.07-7.07l9.19-9.19a3 3 0 0 1 4.24 4.24l-9.19 9.19a1 1 0 0 1-1.41-1.41l8.48-8.49"></path></svg>
+                          {{ f }}
+                        </span>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </section>
+
+          <section style="background:#fff;border:1px solid #dedce5;padding:24px">
+            <div style="font-size:16px;font-weight:700;color:#212533;margin-bottom:12px">Responder solicitação</div>
+            <textarea value="{{ replyText }}" onChange="{{ onReply }}" placeholder="Escreva sua resposta ao colaborador…" style="width:100%;min-height:110px;border:1px solid #dedce5;border-radius:3px;padding:12px;font-size:14px;line-height:1.55;color:#333A48;resize:vertical"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px">
+              <div style="display:flex;gap:10px;align-items:center">
+                <button onClick="{{ attach }}" style="height:38px;padding:0 14px;display:flex;align-items:center;gap:8px;border:1px solid #dedce5;border-radius:3px;background:#fff;font-size:13px;color:#428bca;font-weight:600;cursor:pointer" style-hover="border-color:#428bca">{{ attachLabel }}</button>
+                <sc-if value="{{ showAssume }}">
+                  <button onClick="{{ suggest }}" style="height:38px;padding:0 14px;border:1px dashed #c1c1cc;border-radius:3px;background:#fff;font-size:13px;color:#6e7280;cursor:pointer" style-hover="border-color:#428bca;color:#428bca">Usar resposta sugerida</button>
+                </sc-if>
+              </div>
+              <button onClick="{{ send }}" style="height:42px;padding:0 24px;border:0;border-radius:3px;background:#428bca;color:#fff;font-size:14px;font-weight:600;cursor:pointer;opacity:{{ sendOpacity }}">Responder solicitação</button>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCategorias }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div>
+            <div onClick="{{ goLista }}" style="display:inline-flex;align-items:center;gap:6px;color:#428bca;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">‹ Voltar para Solicitações</div>
+            <h2 style="margin:0 0 8px;font-size:24px;font-weight:400;color:#212533">Gerenciar formulários</h2>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#212533"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#428bca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+              <span>Página</span><span style="color:#888b99">›</span><span>Solicitações</span><span style="color:#888b99">›</span><span style="color:#212533">Formulários</span>
+            </div>
+          </div>
+          <section style="background:#fff;border:1px solid #dedce5">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid #dedce5">
+              <div style="font-size:16px;font-weight:700;color:#212533">Categorias cadastradas</div>
+              <button onClick="{{ goNovaCategoria }}" style="height:40px;padding:0 18px;border:0;border-radius:3px;background:#428bca;color:#fff;font-size:14px;font-weight:600;cursor:pointer;flex-shrink:0" style-hover="background:#3071a9">+ Nova categoria</button>
+            </div>
+            <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+              <div style="border-bottom:1px solid #eeebf2">
+                <div onClick="{{ c.toggleHeader }}" style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;gap:20px;opacity:{{ c.rowOpacity }};cursor:{{ c.rowCursor }}">
+                  <div>
+                    <div style="font-size:14px;font-weight:700;color:#212533">{{ c.name }}</div>
+                    <div style="font-size:12px;color:#6e7280;margin-top:3px">{{ c.meta }}</div>
+                  </div>
+                  <span style="font-size:20px;line-height:1;color:#6e7280;user-select:none;flex-shrink:0;margin-left:16px">{{ c.plusGlyph }}</span>
+                </div>
+                <sc-if value="{{ c.open }}">
+                  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 24px 20px">
+                    <sc-for list="{{ c.items }}" as="f" hint-placeholder-count="3">
+                      <div onClick="{{ f.open }}" style="background:#f5f5f7;border-radius:4px;padding:16px;cursor:pointer;transition:background .15s cubic-bezier(.2,.8,.2,1)" style-hover="background:#eef4fa">
+                        <div style="font-size:14px;font-weight:600;color:#212533;margin-bottom:4px">{{ f.title }}</div>
+                        <div style="font-size:12px;color:#6e7280">{{ f.desc }}</div>
+                      </div>
+                    </sc-for>
+                    <div onClick="{{ c.createForm }}" style="background: transparent; border: 1.5px dashed #c1c1cc; border-radius: 4px; padding: 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: background .15s cubic-bezier(.2,.8,.2,1),border-color .15s; height: 32px" style-hover="background:#f5f5f7;border-color:#428bca">
+                      <span style="width:24px;height:24px;flex-shrink:0;border:1.5px solid #888b99;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;color:#6e7280">+</span>
+                      <div style="font-size:13px;font-weight:600;color:#6e7280">Criar novo formulário</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isNova }}">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+          <div>
+            <div onClick="{{ goCategorias }}" style="display:inline-flex;align-items:center;gap:6px;color:#428bca;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">‹ Voltar para Categorias</div>
+            <h2 style="margin:0 0 8px;font-size:24px;font-weight:400;color:#212533">Nova categoria</h2>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#212533"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#428bca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+              <span>Solicitações</span><span style="color:#888b99">›</span><span>Categorias</span><span style="color:#888b99">›</span><span style="color:#212533">Nova categoria</span>
+            </div>
+          </div>
+          <section style="background:#fff;border:1px solid #dedce5;padding:24px;display:flex;flex-direction:column;gap:18px">
+            <label style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12px;font-weight:600;color:#6e7280">Nome da categoria *</span>
+              <input value="{{ newCatName }}" onChange="{{ onNewCatName }}" placeholder="Ex: Documentos e acessos" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 12px;font-size:14px;color:#212533">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12px;font-weight:600;color:#6e7280">Descrição (opcional)</span>
+              <input placeholder="Breve descrição do que o colaborador pode solicitar aqui" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 12px;font-size:14px;color:#212533">
+            </label>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div onClick="{{ toggleNewCat }}" style="width:40px;height:22px;border-radius:999px;position:relative;cursor:pointer;background:{{ newCatToggleBg }}">
+                <div style="width:18px;height:18px;border-radius:999px;background:#fff;position:absolute;top:2px;left:{{ newCatKnob }}"></div>
+              </div>
+              <span style="font-size:13px;color:#55596b">Categoria ativa</span>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px;border-top:1px solid #eeebf2">
+              <button onClick="{{ goCategorias }}" style="height:40px;padding:0 18px;margin-top:16px;border:1px solid #dedce5;border-radius:3px;background:#fff;font-size:14px;color:#212533;cursor:pointer">Cancelar</button>
+              <button onClick="{{ saveCat }}" style="height:40px;padding:0 22px;margin-top:16px;border:0;border-radius:3px;background:#428bca;color:#fff;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#3071a9">Salvar categoria</button>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBuilder }}">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:1240px">
+          <div>
+            <div onClick="{{ goCategorias }}" style="display:inline-flex;align-items:center;gap:6px;color:#428bca;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">‹ Voltar para Categorias</div>
+            <h2 style="margin:0 0 8px;font-size:24px;font-weight:400;color:#212533">Formulário — {{ builderCat }}</h2>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#212533"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#428bca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+              <span>Solicitações</span><span style="color:#888b99">›</span><span>Categorias</span><span style="color:#888b99">›</span><span style="color:#212533">Formulário</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start">
+          <section style="background:#fff;border:1px solid #dedce5;padding:24px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:16px">
+              <div style="font-size:18px;font-weight:700;color:#212533">Configurador de Formulário</div>
+              <button style="height:38px;padding:0 16px;background:#f4effc;color:#7c3aed;border:1px solid #d9c9f5;border-radius:3px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap" style-hover="background:#ece1fa">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.5L19 9l-5.1 1.5L12 16l-1.9-5.5L5 9l5.1-1.5L12 2z"></path></svg>
+                Criar com Sara IA
+              </button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 20px">
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:13px;font-weight:600;color:#6e7280">Nome da solicitação</span>
+                <input value="{{ formName }}" onChange="{{ onFormName }}" style="height:40px;border:1px solid #dedce5;border-radius:3px;padding:0 12px;font-size:14px;color:#212533;font-family:inherit">
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:13px;font-weight:600;color:#6e7280">Categoria</span>
+                <select value="{{ formCategory }}" onChange="{{ onFormCategory }}" style="height:40px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff;font-family:inherit">
+                  <option>Documentos e acessos</option>
+                  <option>Benefícios</option>
+                  <option>Folha de pagamento</option>
+                  <option>Férias e ausências</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:13px;font-weight:600;color:#6e7280">Empresa</span>
+                <select style="height:40px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff;font-family:inherit">
+                  <option>Selecione</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:13px;font-weight:600;color:#6e7280">Filial</span>
+                <select style="height:40px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff;font-family:inherit">
+                  <option>Selecione</option>
+                </select>
+              </label>
+              <label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:13px;font-weight:600;color:#6e7280">Descrição para o colaborador</span>
+                <textarea value="{{ formDesc }}" onChange="{{ onFormDesc }}" placeholder="Descreva o formulário para o colaborador" style="min-height:72px;border:1px solid #dedce5;border-radius:3px;padding:10px 12px;font-size:14px;color:#212533;font-family:inherit;resize:vertical"></textarea>
+                <span style="font-size:12px;color:#888b99">Essa descrição será exibida ao colaborador antes de iniciar a solicitação.</span>
+              </label>
+            </div>
+
+            <div style="border-top:1px solid #eeebf2;margin:24px 0"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+              <div>
+                <div style="font-size:14px;font-weight:700;color:#212533;margin-bottom:4px">Fluxo de aprovação</div>
+                <div style="font-size:14px;color:#212533;margin-bottom:4px">Necessita aprovação do gestor</div>
+                <div style="font-size:12px;color:#888b99">Quando ativado, a solicitação será enviada para aprovação do gestor antes do RH.</div>
+              </div>
+              <div onClick="{{ toggleApproval }}" style="width:40px;height:22px;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0;transition:background .18s cubic-bezier(.2,.8,.2,1);background:{{ approvalBg }}">
+                <div style="width:18px;height:18px;border-radius:999px;background:#fff;position:absolute;top:2px;transition:left .18s cubic-bezier(.2,.8,.2,1);left:{{ approvalKnob }}"></div>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid #eeebf2;margin:24px 0"></div>
+
+            <div style="font-size:15px;font-weight:700;color:#212533;margin-bottom:12px">Campos do formulário</div>
+            <div style="display:grid;grid-template-columns:28px 1fr 170px 90px 24px;gap:12px;padding:0 8px 8px;font-size:12px;font-weight:600;color:#888b99">
+              <span></span><span>Campo</span><span>Tipo</span><span>Obrigatório</span><span></span>
+            </div>
+            <sc-for list="{{ fields }}" as="f" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:28px 1fr 170px 90px 24px;gap:12px;align-items:center;padding:10px 8px;border-top:1px solid #eeebf2;position:relative;background:#fff;z-index:{{ f.rowZ }}">
+                <span style="color:#c1c1cc;font-size:15px;cursor:grab;text-align:center;user-select:none">⠿</span>
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;opacity:{{ f.rowOpacity }}">
+                  <span style="color:#888b99;font-size:13px;width:14px;flex-shrink:0">{{ f.index }}</span>
+                  <input value="{{ f.name }}" onChange="{{ f.onName }}" style="border:0;background:transparent;font-size:14px;color:#212533;width:100%;font-family:inherit;padding:4px 0;border-bottom:1px solid transparent" style-focus="outline:none;border-bottom:1px solid #dedce5">
+                </div>
+                <select value="{{ f.type }}" onChange="{{ f.onType }}" style="border:1px solid #dedce5;border-radius:3px;padding:6px 8px;font-size:13px;color:#212533;background:#fff;font-family:inherit;width:100%;opacity:{{ f.rowOpacity }}">
+                  <option>Texto curto</option>
+                  <option>Texto longo</option>
+                  <option>Lista de opções</option>
+                  <option>Anexo</option>
+                  <option>Data</option>
+                </select>
+                <div onClick="{{ f.toggleRequired }}" style="width:40px;height:22px;border-radius:999px;position:relative;cursor:pointer;transition:background .18s cubic-bezier(.2,.8,.2,1);opacity:{{ f.rowOpacity }};background:{{ f.reqBg }}">
+                  <div style="width:18px;height:18px;border-radius:999px;background:#fff;position:absolute;top:2px;transition:left .18s cubic-bezier(.2,.8,.2,1);left:{{ f.reqKnob }}"></div>
+                </div>
+                <div style="position:relative;display:flex;justify-content:center">
+                  <span onClick="{{ f.toggleMenu }}" title="Opções" style="color:#888b99;font-size:16px;cursor:pointer;user-select:none;line-height:1" style-hover="color:#212533">⋮</span>
+                  <sc-if value="{{ f.menuOpen }}">
+                    <div style="position:absolute;top:22px;right:0;z-index:20;min-width:150px;background:#fff;border:1px solid #dedce5;border-radius:3px;box-shadow:0 6px 18px rgba(20,29,46,.14);padding:4px 0">
+                      <div onClick="{{ f.activate }}" style="padding:9px 14px;font-size:13px;color:#212533;cursor:pointer;white-space:nowrap" style-hover="background:#f5f5f7">Ativar</div>
+                      <div onClick="{{ f.deactivate }}" style="padding:9px 14px;font-size:13px;color:#212533;cursor:pointer;white-space:nowrap" style-hover="background:#f5f5f7">Desativar</div>
+                      <div onClick="{{ f.remove }}" style="padding:9px 14px;font-size:13px;color:#FF0069;cursor:pointer;white-space:nowrap;border-top:1px solid #eeebf2;margin-top:4px" style-hover="background:#fff0f5">Excluir</div>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+            <button onClick="{{ addField }}" style="width:100%;margin-top:12px;padding:10px;border:1.5px dashed #c1c1cc;border-radius:3px;background:transparent;color:#55596b;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px" style-hover="background:#f5f5f7;border-color:#428bca;color:#428bca">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+              Adicionar campo
+            </button>
+
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:28px">
+              <button onClick="{{ goCategorias }}" style="height:40px;padding:0 18px;background:#fff;color:#212533;border:1px solid #dedce5;border-radius:3px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#f5f5f7">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path><path d="M17 21v-8H7v8"></path><path d="M7 3v5h8"></path></svg>
+                Salvar rascunho
+              </button>
+              <button onClick="{{ goCategorias }}" style="height:40px;padding:0 18px;background:#428bca;color:#fff;border:0;border-radius:3px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#3071a9">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7Z"></path></svg>
+                Publicar solicitação
+              </button>
+            </div>
+          </section>
+
+          <aside style="background:#fff;border:1px solid #dedce5;padding:24px;position:sticky;top:20px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px">
+              <div style="font-size:15px;font-weight:700;color:#212533">Preview do colaborador</div>
+              <div style="display:flex;gap:6px">
+                <div style="width:30px;height:26px;border-radius:3px;border:1px solid #888b99;background:#f0f0f0;color:#212533;display:flex;align-items:center;justify-content:center;cursor:pointer">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"></rect></svg>
+                </div>
+                <div style="width:30px;height:26px;border-radius:3px;border:1px solid #dedce5;background:#fff;color:#6e7280;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="border-color:#888b99;color:#212533">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#0f0f0f;border-radius:34px;padding:10px;margin:0 auto;width:260px;box-sizing:border-box;box-shadow:0 8px 24px rgba(20,29,46,.18)">
+              <div style="background:#fff;border-radius:26px;overflow:hidden;min-height:480px;width:100%;box-sizing:border-box;display:flex;flex-direction:column">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px 2px;font-size:11px;font-weight:600;color:#fff;background:linear-gradient(90deg,#0f8b7e,#1fa25f)">
+                  <span>9:41</span>
+                  <span>🔒 📶 🔋</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:6px 16px 14px;background:linear-gradient(90deg,#0f8b7e,#1fa25f);color:#fff">
+                  <span style="font-size:16px;line-height:1">←</span>
+                  <span style="font-size:13px;font-weight:600">{{ previewTitle }}</span>
+                </div>
+                <div style="padding:16px;flex:1;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;width:100%;overflow:hidden">
+                  <sc-for list="{{ previewFields }}" as="p" hint-placeholder-count="3">
+                    <div>
+                      <div style="font-size:12px;font-weight:500;color:#2c2c2a;margin-bottom:6px">{{ p.label }}<span style="color:#d64545">{{ p.reqMark }}</span></div>
+                      <sc-if value="{{ p.isSelect }}">
+                        <select style="width:100%;max-width:100%;box-sizing:border-box;border:0.5px solid #d3d1c7;border-radius:8px;padding:8px 10px;font-size:12px;font-family:inherit;color:#2c2c2a;background:#fff"><option>Selecione</option></select>
+                      </sc-if>
+                      <sc-if value="{{ p.isTextarea }}">
+                        <textarea placeholder="Digite aqui..." style="width:100%;max-width:100%;box-sizing:border-box;min-height:56px;resize:none;border:0.5px solid #d3d1c7;border-radius:8px;padding:8px 10px;font-size:12px;font-family:inherit;color:#2c2c2a"></textarea>
+                      </sc-if>
+                      <sc-if value="{{ p.isText }}">
+                        <input placeholder="Digite aqui..." style="width:100%;max-width:100%;box-sizing:border-box;border:0.5px solid #d3d1c7;border-radius:8px;padding:8px 10px;font-size:12px;font-family:inherit;color:#2c2c2a">
+                      </sc-if>
+                      <sc-if value="{{ p.isAttach }}">
+                        <div style="width:100%;box-sizing:border-box;padding:10px;border:1.5px dashed #c9c7bd;border-radius:8px;color:#5f5e5a;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+                          Adicionar arquivo
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                  <div style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;background:#0f8b6e;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin-top:4px">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7Z"></path></svg>
+                    Enviar solicitação
+                  </div>
+                  <sc-if value="{{ approvalOn }}">
+                    <div style="display:flex;gap:8px;background:#eef6f3;border-radius:8px;padding:10px 12px;font-size:11px;color:#3a6b5c;line-height:1.4;box-sizing:border-box;width:100%">
+                      <span style="flex-shrink:0;width:15px;height:15px;border-radius:50%;background:#0f8b6e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">i</span>
+                      <span>Esta solicitação pode passar por aprovação do seu gestor antes de ser encaminhada ao RH.</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;font-size:12px;color:#888b99;margin-top:20px;line-height:1.4">
+              <span style="flex-shrink:0;width:15px;height:15px;border-radius:50%;border:1px solid #888b99;display:flex;align-items:center;justify-content:center;font-size:10px">i</span>
+              <span>Esta é uma visualização aproximada. O layout pode variar conforme o dispositivo do colaborador.</span>
+            </div>
+          </aside>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isColab }}">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:900px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
+            <div>
+              <h2 style="margin:0 0 8px;font-size:24px;font-weight:400;color:#212533">Minhas solicitações</h2>
+              <div style="font-size:13px;color:#6e7280">Acompanhe o andamento dos seus pedidos ao RH.</div>
+            </div>
+            <button onClick="{{ goColabNova }}" style="height:42px;padding:0 20px;border:0;border-radius:3px;background:#428bca;color:#fff;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#3071a9">+ Nova solicitação</button>
+          </div>
+          <sc-for list="{{ myRequests }}" as="m" hint-placeholder-count="2">
+            <section onClick="{{ m.open }}" style="background:#fff;border:1px solid #dedce5;border-left:3px solid {{ m.accent }};border-radius:3px;padding:18px 22px;display:flex;align-items:center;gap:20px;cursor:pointer" style-hover="box-shadow:0 4px 12px rgba(20,29,46,.08)">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:16px;font-weight:700;color:#212533">{{ m.title }}</div>
+                <div style="font-size:12px;color:#6e7280;margin-top:4px">{{ m.id }} · {{ m.category }} · aberta em {{ m.date }}</div>
+              </div>
+              <span style="display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;white-space:nowrap;background:{{ m.statusBg }};color:{{ m.statusFg }};border:1px solid {{ m.statusBd }}">{{ m.status }}</span>
+              <span style="color:#428bca;font-weight:600;font-size:13px;white-space:nowrap">Ver ›</span>
+            </section>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isColabNova }}">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+          <div>
+            <div onClick="{{ goColab }}" style="display:inline-flex;align-items:center;gap:6px;color:#428bca;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:8px">‹ Voltar para Minhas solicitações</div>
+            <h2 style="margin:0 0 8px;font-size:24px;font-weight:400;color:#212533">Nova solicitação</h2>
+            <div style="font-size:13px;color:#6e7280">Escolha a categoria e descreva o que você precisa.</div>
+          </div>
+          <section style="background:#fff;border:1px solid #dedce5;padding:24px;display:flex;flex-direction:column;gap:18px">
+            <label style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12px;font-weight:600;color:#6e7280">Categoria *</span>
+              <select value="{{ nrCategory }}" onChange="{{ onNrCategory }}" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 10px;font-size:14px;color:#212533;background:#fff;cursor:pointer">
+                <sc-for list="{{ activeCatNames }}" as="n" hint-placeholder-count="3">
+                  <option>{{ n }}</option>
+                </sc-for>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12px;font-weight:600;color:#6e7280">Título da solicitação *</span>
+              <input value="{{ nrTitle }}" onChange="{{ onNrTitle }}" placeholder="Resuma seu pedido em uma frase" style="height:42px;border:1px solid #dedce5;border-radius:3px;padding:0 12px;font-size:14px;color:#212533">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12px;font-weight:600;color:#6e7280">Descrição *</span>
+              <textarea value="{{ nrDesc }}" onChange="{{ onNrDesc }}" placeholder="Conte o contexto e o que você precisa do RH." style="width:100%;min-height:120px;border:1px solid #dedce5;border-radius:3px;padding:12px;font-size:14px;line-height:1.55;color:#333A48;resize:vertical"></textarea>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #eeebf2">
+              <button onClick="{{ nrAttach }}" style="height:38px;padding:0 14px;border:1px solid #dedce5;border-radius:3px;background:#fff;font-size:13px;color:#428bca;font-weight:600;cursor:pointer" style-hover="border-color:#428bca">{{ nrAttachLabel }}</button>
+              <div style="display:flex;gap:10px">
+                <button onClick="{{ goColab }}" style="height:42px;padding:0 18px;border:1px solid #dedce5;border-radius:3px;background:#fff;font-size:14px;color:#212533;cursor:pointer">Cancelar</button>
+                <button onClick="{{ nrSend }}" style="height:42px;padding:0 22px;border:0;border-radius:3px;background:#428bca;color:#fff;font-size:14px;font-weight:600;cursor:pointer;opacity:{{ nrOpacity }}" style-hover="background:#3071a9">Enviar solicitação</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;tableDensity&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Confortável&quot;,&quot;Compacta&quot;],&quot;default&quot;:&quot;Confortável&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tabela&quot;}}">
+const STATUS = {
+  'Aguardando avaliação':               { bg: '#fce3ba', fg: '#7a4a00', bd: '#f8931f' },
+  'Aguardando resposta do colaborador': { bg: '#d5e8ec', fg: '#215d84', bd: '#428bca' },
+  'Concluída':                          { bg: '#e6ffb3', fg: '#3d6b12', bd: '#0c9348' },
+};
+
+const initials = (n) => n.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+const FORM_DATA = {
+  'Admissão': { categoria: 'Documentos e acessos', descricao: 'Formulário para registro de dados iniciais do colaborador admitido.', aprovacao: true, campos: [
+    { name: 'Nome completo', type: 'Texto curto', required: true },
+    { name: 'Cargo', type: 'Texto curto', required: true },
+    { name: 'Data de início', type: 'Data', required: true },
+  ] },
+  'Alteração de dados': { categoria: 'Documentos e acessos', descricao: 'Use este formulário para atualizar endereço, contato ou documentos pessoais.', aprovacao: false, campos: [
+    { name: 'Tipo de alteração', type: 'Lista de opções', required: true },
+    { name: 'Novo dado / endereço', type: 'Texto longo', required: true },
+    { name: 'Comprovante', type: 'Anexo', required: false },
+  ] },
+  'Solicitação de acesso': { categoria: 'Documentos e acessos', descricao: 'Solicite acesso a sistemas internos ou emissão de crachá.', aprovacao: true, campos: [
+    { name: 'Sistema ou recurso', type: 'Lista de opções', required: true },
+    { name: 'Motivo da solicitação', type: 'Texto longo', required: true },
+  ] },
+  'Vale-transporte': { categoria: 'Benefícios', descricao: 'Inclusão ou exclusão do benefício de vale-transporte.', aprovacao: false, campos: [
+    { name: 'Tipo de solicitação', type: 'Lista de opções', required: true },
+    { name: 'Observações', type: 'Texto longo', required: false },
+  ] },
+  'Plano de saúde': { categoria: 'Benefícios', descricao: 'Inclusão ou exclusão de dependentes no plano de saúde.', aprovacao: true, campos: [
+    { name: 'Tipo de solicitação', type: 'Lista de opções', required: true },
+    { name: 'Nome do dependente', type: 'Texto curto', required: true },
+    { name: 'Documento do dependente', type: 'Anexo', required: true },
+  ] },
+  'Adiantamento salarial': { categoria: 'Folha de pagamento', descricao: 'Solicite a antecipação de parte do salário do mês.', aprovacao: true, campos: [
+    { name: 'Valor solicitado', type: 'Texto curto', required: true },
+    { name: 'Justificativa', type: 'Texto longo', required: false },
+  ] },
+};
+
+class Component extends DCLogic {
+  state = {
+    screen: 'lista',
+    perspective: 'rh',
+    nrCategory: 'Benefícios',
+    nrTitle: '',
+    nrDesc: '',
+    nrAttached: false,
+    seq: 1000,
+    currentId: null,
+    replyText: '',
+    replyAttached: false,
+    fCategory: 'Todas as categorias',
+    fStatus: 'Todas',
+    fSearch: '',
+    newCatName: '',
+    newCatActive: true,
+    builderCat: '',
+    formName: 'Solicitar 2ª via de crachá',
+    formCategory: 'Documentos e acessos',
+    formDesc: 'Use este formulário para solicitar a emissão da 2ª via do seu crachá em casos de perda, furto ou danos.',
+    approval: true,
+    requests: [
+      { id: '12345', title: 'Incluir dependente no meu plano de saúde', requester: 'Patrícia Dezzotti', requesterCode: '123',
+        category: 'Benefícios', date: '22/10/2025 14:45', status: 'Aguardando avaliação', priority: 'Baixa', assumed: false,
+        thread: [{ who: 'Patrícia Dezzotti', date: '22/10/2025 14:45', mine: false,
+          text: 'Olá! Eu me casei recentemente e gostaria de incluir meu cônjuge no plano de saúde e plano odontológico da empresa. Como devo proceder?', files: [] }] },
+      { id: '00321', title: 'Dúvida na folha de pagamento', requester: 'João Nascimento', requesterCode: '456',
+        category: 'Folha de pagamento', date: '20/10/2025 09:12', status: 'Concluída', priority: 'Média', assumed: true,
+        thread: [
+          { who: 'João Nascimento', date: '20/10/2025 09:12', mine: false, text: 'Bom dia. O desconto de INSS do mês de setembro veio diferente do mês anterior. Podem verificar?', files: [] },
+          { who: 'Daniella Erreaga', date: '20/10/2025 11:40', mine: true, text: 'Bom dia, João. A diferença vem do reajuste da tabela do INSS aplicado em setembro. Segue o demonstrativo detalhado.', files: ['demonstrativo_set.pdf'] }] },
+      { id: '00298', title: 'Solicitação de declaração de vínculo empregatício', requester: 'Patrícia Dezzotti', requesterCode: '123',
+        category: 'Documentos e acessos', date: '02/10/2025 08:20', status: 'Concluída', priority: 'Baixa', assumed: true,
+        thread: [
+          { who: 'Patrícia Dezzotti', date: '02/10/2025 08:20', mine: false, text: 'Preciso de uma declaração de vínculo empregatício para apresentar ao banco. Pode ser em PDF.', files: [] },
+          { who: 'Daniella Erreaga', date: '02/10/2025 10:02', mine: true, text: 'Segue a declaração assinada digitalmente. Qualquer ajuste no formato, é só avisar.', files: ['declaracao_vinculo.pdf'] }] },
+      { id: '00444', title: 'Alteração do vale refeição para vale alimentação', requester: 'Camila Reis', requesterCode: '789',
+        category: 'Benefícios', date: '19/10/2025 16:30', status: 'Concluída', priority: 'Baixa', assumed: true,
+        thread: [
+          { who: 'Camila Reis', date: '19/10/2025 16:30', mine: false, text: 'Gostaria de migrar meu saldo de vale refeição para vale alimentação a partir do próximo mês.', files: [] },
+          { who: 'Daniella Erreaga', date: '19/10/2025 17:05', mine: true, text: 'Solicitação registrada. A migração passa a valer na competência de novembro, conforme a política de benefícios.', files: ['politica_beneficios.pdf'] }] },
+    ],
+    openCats: { 0: true },
+    categories: [
+      { name: 'Documentos e acessos', active: true, forms: [
+        { title: 'Admissão', desc: 'Dados iniciais do colaborador' },
+        { title: 'Alteração de dados', desc: 'Endereço, contato e documentos' },
+        { title: 'Solicitação de acesso', desc: 'Sistemas e crachá' },
+      ] },
+      { name: 'Benefícios', active: true, forms: [
+        { title: 'Vale-transporte', desc: 'Inclusão e exclusão' },
+        { title: 'Plano de saúde', desc: 'Inclusão e exclusão' },
+      ] },
+      { name: 'Folha de pagamento', active: true, forms: [
+        { title: 'Adiantamento salarial', desc: 'Solicitação de antecipação' },
+      ] },
+      { name: 'Férias e ausências', active: false, forms: [] },
+    ],
+    openFieldMenu: null,
+    fields: [
+      { name: 'Motivo da solicitação', type: 'Lista de opções', required: true },
+      { name: 'Descreva o ocorrido', type: 'Texto longo', required: true },
+      { name: 'Anexar boletim de ocorrência', type: 'Anexo', required: false },
+    ],
+  };
+
+  go = (screen) => this.setState({ screen });
+
+  current() { return this.state.requests.find(r => r.id === this.state.currentId) || this.state.requests[0]; }
+
+  patchCurrent(patch) {
+    this.setState(s => ({ requests: s.requests.map(r => r.id === s.currentId ? { ...r, ...patch } : r) }));
+  }
+
+  filtered() {
+    const { requests, fCategory, fStatus, fSearch } = this.state;
+    const q = fSearch.trim().toLowerCase();
+    return requests.filter(r =>
+      (fCategory === 'Todas as categorias' || r.category === fCategory) &&
+      (fStatus === 'Todas' || r.status === fStatus) &&
+      (!q || r.title.toLowerCase().includes(q) || r.id.includes(q)));
+  }
+
+  openForm(name, categoria) {
+    const d = FORM_DATA[name] || { categoria, descricao: '', aprovacao: true, campos: [{ name: '', type: 'Texto curto', required: false }] };
+    this.setState({
+      screen: 'builder',
+      builderCat: d.categoria || categoria,
+      formName: name,
+      formCategory: d.categoria || categoria,
+      formDesc: d.descricao,
+      approval: d.aprovacao,
+      openFieldMenu: null,
+      fields: d.campos.map(c => ({ ...c })),
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const r = this.current();
+    const st = STATUS[r.status] || STATUS['Aguardando avaliação'];
+    const compact = (this.props.tableDensity ?? 'Confortável') === 'Compacta';
+
+    return {
+      isLista: s.screen === 'lista',
+      isDetalhe: s.screen === 'detalhe',
+      isCategorias: s.screen === 'categorias',
+      isNova: s.screen === 'nova',
+      isBuilder: s.screen === 'builder',
+      isColab: s.screen === 'colab',
+      isColabNova: s.screen === 'colab-nova',
+      appTitle: s.perspective === 'rh' ? 'Gestão de Pessoas' : 'Meu RH',
+      meInitials: s.perspective === 'rh' ? 'DE' : 'PD',
+      showAssume: s.perspective === 'rh',
+      goBack: () => this.go(s.perspective === 'rh' ? 'lista' : 'colab'),
+      goColab: () => this.go('colab'),
+      goColabNova: () => this.setState({ screen: 'colab-nova', nrTitle: '', nrDesc: '', nrAttached: false }),
+      setRH: () => this.setState({ perspective: 'rh', screen: 'lista' }),
+      setColab: () => this.setState({ perspective: 'colab', screen: 'colab' }),
+      rhTabBg: s.perspective === 'rh' ? '#FFFFFF' : 'transparent',
+      rhTabFg: s.perspective === 'rh' ? '#428bca' : '#6e7280',
+      colabTabBg: s.perspective === 'colab' ? '#FFFFFF' : 'transparent',
+      colabTabFg: s.perspective === 'colab' ? '#428bca' : '#6e7280',
+
+      myRequests: s.requests.filter(x => x.requester === 'Patrícia Dezzotti').map(x => {
+        const c = STATUS[x.status] || STATUS['Aguardando avaliação'];
+        return { ...x, statusBg: c.bg, statusFg: c.fg, statusBd: c.bd, accent: c.fg,
+          open: () => this.setState({ screen: 'detalhe', currentId: x.id, replyText: '', replyAttached: false }) };
+      }),
+      activeCatNames: s.categories.filter(c => c.active).map(c => c.name),
+      nrCategory: s.nrCategory,
+      nrTitle: s.nrTitle,
+      nrDesc: s.nrDesc,
+      onNrCategory: (e) => this.setState({ nrCategory: e.target.value }),
+      onNrTitle: (e) => this.setState({ nrTitle: e.target.value }),
+      onNrDesc: (e) => this.setState({ nrDesc: e.target.value }),
+      nrAttach: () => this.setState({ nrAttached: true }),
+      nrAttachLabel: s.nrAttached ? '✓ certidao_casamento.pdf' : 'Anexar arquivo',
+      nrOpacity: (s.nrTitle.trim() && s.nrDesc.trim()) ? '1' : '0.45',
+      nrSend: () => {
+        if (!s.nrTitle.trim() || !s.nrDesc.trim()) return;
+        const id = String(s.seq + 1).padStart(5, '0');
+        const req = { id, title: s.nrTitle, requester: 'Patrícia Dezzotti', requesterCode: '123',
+          category: s.nrCategory, date: '23/10/2025 09:00', status: 'Aguardando avaliação', priority: 'Baixa', assumed: false,
+          thread: [{ who: 'Patrícia Dezzotti', date: '23/10/2025 09:00', mine: false, text: s.nrDesc,
+            files: s.nrAttached ? ['certidao_casamento.pdf'] : [] }] };
+        this.setState(st2 => ({ requests: [req, ...st2.requests], seq: st2.seq + 1, screen: 'colab',
+          nrTitle: '', nrDesc: '', nrAttached: false }));
+      },
+
+      goLista: () => this.go('lista'),
+      goCategorias: () => this.go('categorias'),
+      goNovaCategoria: () => this.setState({ screen: 'nova', newCatName: '', newCatActive: true }),
+
+      rowPad: compact ? '8px' : '14px',
+      totalCount: s.requests.length,
+      resultCount: this.filtered().length,
+      fCategory: s.fCategory,
+      fStatus: s.fStatus,
+      fSearch: s.fSearch,
+      onCategory: (e) => this.setState({ fCategory: e.target.value }),
+      onStatus: (e) => this.setState({ fStatus: e.target.value }),
+      onSearch: (e) => this.setState({ fSearch: e.target.value }),
+      clearFilters: () => this.setState({ fCategory: 'Todas as categorias', fStatus: 'Todas', fSearch: '' }),
+
+      rows: this.filtered().map(x => {
+        const c = STATUS[x.status] || STATUS['Aguardando avaliação'];
+        return { ...x, statusBg: c.bg, statusFg: c.fg, statusBd: c.bd,
+          open: () => this.setState({ screen: 'detalhe', currentId: x.id, replyText: '', replyAttached: false }) };
+      }),
+
+      reqId: r.id,
+      reqTitle: r.title,
+      reqDate: r.date,
+      reqCategory: r.category,
+      reqStatus: r.status,
+      reqStatusBg: st.bg,
+      reqStatusFg: st.fg,
+      reqStatusBd: st.bd,
+      reqPriority: r.priority,
+      reqInitials: initials(r.requester),
+      reqRequesterFull: r.requesterCode + ' - ' + r.requester,
+      assume: () => this.patchCurrent({ assumed: true }),
+      assumeLabel: r.assumed ? 'Solicitação assumida' : 'Assumir solicitação',
+      assumeBg: r.assumed ? '#e8f1f7' : '#428bca',
+      assumeFg: r.assumed ? '#3071a9' : '#FFFFFF',
+
+      thread: r.thread.map((m, i) => ({
+        ...m, initials: initials(m.who), hasFiles: m.files.length > 0,
+        avatarBg: m.mine ? '#428bca' : '#0e866a',
+        bubbleBg: m.mine ? '#d5e8ec' : '#eeebf2',
+        bubbleBorder: m.mine ? '#a9cfd9' : '#c1c1cc',
+        key: i,
+      })),
+
+      replyText: s.replyText,
+      onReply: (e) => this.setState({ replyText: e.target.value }),
+      sendOpacity: s.replyText.trim() ? '1' : '0.45',
+      attach: () => this.setState({ replyAttached: true }),
+      attachLabel: s.replyAttached ? '✓ comprovante_politica.pdf' : 'Anexar arquivo',
+      suggest: () => this.setState({ replyText: 'Parabéns pelo seu casamento! Para incluir o cônjuge no plano de saúde e odontológico, precisamos da certidão de casamento e do RG/CPF (frente e verso). Assim que enviar os documentos, concluímos a inclusão em até 3 dias úteis.' }),
+      send: () => {
+        if (!s.replyText.trim()) return;
+        const msg = { who: 'Daniella Erreaga', date: '22/10/2025 15:10', mine: true, text: s.replyText,
+          files: s.replyAttached ? ['comprovante_politica.pdf'] : [] };
+        this.patchCurrent({ thread: [...r.thread, msg], status: 'Aguardando resposta do colaborador', assumed: true });
+        this.setState({ replyText: '', replyAttached: false });
+      },
+
+      cats: s.categories.map((c, i) => {
+        const n = c.forms.length;
+        const open = !!s.openCats[i];
+        return {
+          name: c.name,
+          meta: n + (n === 1 ? ' formulário configurado' : ' formulários configurados') + (c.active ? '' : ' · inativa'),
+          open,
+          rowOpacity: c.active ? '1' : '.6',
+          rowCursor: 'pointer',
+          createForm: () => this.openForm('', c.name),
+          plusGlyph: open ? '–' : '+',
+          toggleBg: c.active ? '#428bca' : '#c1c1cc',
+          knobLeft: c.active ? '20px' : '2px',
+          toggleHeader: () => this.setState(st2 => ({ openCats: { ...st2.openCats, [i]: !st2.openCats[i] } })),
+          toggle: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState(st2 => ({ categories: st2.categories.map((x, j) => j === i ? { ...x, active: !x.active } : x) })); },
+          items: c.forms.map(f => ({
+            title: f.title,
+            desc: f.desc,
+            open: () => this.openForm(f.title, c.name),
+          })),
+        };
+      }),
+
+      newCatName: s.newCatName,
+      onNewCatName: (e) => this.setState({ newCatName: e.target.value }),
+      newCatToggleBg: s.newCatActive ? '#428bca' : '#c1c1cc',
+      newCatKnob: s.newCatActive ? '20px' : '2px',
+      toggleNewCat: () => this.setState(st2 => ({ newCatActive: !st2.newCatActive })),
+      saveCat: () => this.setState(st2 => ({
+        categories: [...st2.categories, { name: st2.newCatName || 'Nova categoria', forms: [], active: st2.newCatActive }],
+        screen: 'categorias',
+      })),
+
+      builderCat: s.builderCat,
+      formName: s.formName,
+      onFormName: (e) => this.setState({ formName: e.target.value }),
+      formCategory: s.formCategory || 'Documentos e acessos',
+      onFormCategory: (e) => this.setState({ formCategory: e.target.value }),
+      formDesc: s.formDesc || '',
+      onFormDesc: (e) => this.setState({ formDesc: e.target.value }),
+      approvalBg: s.approval ? '#428bca' : '#c1c1cc',
+      approvalKnob: s.approval ? '20px' : '2px',
+      approvalLabel: s.approval ? 'Sim' : 'Não',
+      toggleApproval: () => this.setState(st2 => ({ approval: !st2.approval })),
+      fields: s.fields.map((f, i) => {
+        const patch = (upd) => this.setState(st2 => ({ fields: st2.fields.map((x, j) => j === i ? { ...x, ...upd } : x) }));
+        return {
+          ...f,
+          index: i + 1,
+          reqBg: f.required ? '#428bca' : '#c1c1cc',
+          reqKnob: f.required ? '20px' : '2px',
+          onName: (e) => patch({ name: e.target.value }),
+          onType: (e) => patch({ type: e.target.value }),
+          toggleRequired: () => patch({ required: !f.required }),
+          rowOpacity: f.disabled ? '.45' : '1',
+          reqBg: f.disabled ? '#c1c1cc' : (f.required ? '#428bca' : '#c1c1cc'),
+          menuOpen: s.openFieldMenu === i,
+          rowZ: s.openFieldMenu === i ? 40 : 1,
+          toggleMenu: () => this.setState(st2 => ({ openFieldMenu: st2.openFieldMenu === i ? null : i })),
+          activate: () => { patch({ disabled: false }); this.setState({ openFieldMenu: null }); },
+          deactivate: () => { patch({ disabled: true }); this.setState({ openFieldMenu: null }); },
+          remove: () => this.setState(st2 => ({ openFieldMenu: null, fields: st2.fields.filter((_, j) => j !== i) })),
+        };
+      }),
+      addField: () => this.setState(st2 => ({ fields: [...st2.fields, { name: '', type: 'Texto curto', required: false }] })),
+      approvalOn: s.approval,
+      previewTitle: s.formName || 'Nova solicitação',
+      previewFields: s.fields.filter(f => !f.disabled).map(f => ({
+        label: (f.name || 'Campo') + ' ',
+        reqMark: f.required ? '*' : '',
+        isSelect: f.type === 'Lista de opções',
+        isTextarea: f.type === 'Texto longo',
+        isText: f.type === 'Texto curto' || f.type === 'Data',
+        isAttach: f.type === 'Anexo',
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>
